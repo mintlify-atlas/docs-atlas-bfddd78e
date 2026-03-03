@@ -1,0 +1,131 @@
+{
+  "projectType": "api-service",
+  "projectName": "Task Flow",
+  "projectDescription": "A collaborative task management platform with real-time capabilities, role-based access control, and session-based collaboration.",
+  "theme": "palm",
+  "primaryColor": "#3B82F6",
+  "lightColor": "#60A5FA",
+  "darkColor": "#2563EB",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/architecture",
+              "concepts/database-model",
+              "concepts/authentication",
+              "concepts/authorization"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/sessions",
+              "guides/tasks",
+              "guides/invitations",
+              "guides/websockets"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Authentication",
+            "pages": [
+              "api/auth/register",
+              "api/auth/login"
+            ]
+          },
+          {
+            "group": "Users",
+            "pages": [
+              "api/users/get-profile",
+              "api/users/update-profile"
+            ]
+          },
+          {
+            "group": "Sessions",
+            "pages": [
+              "api/sessions/create",
+              "api/sessions/list",
+              "api/sessions/get",
+              "api/sessions/update",
+              "api/sessions/delete",
+              "api/sessions/manage-collaborators",
+              "api/sessions/transfer-ownership"
+            ]
+          },
+          {
+            "group": "Tasks",
+            "pages": [
+              "api/tasks/create",
+              "api/tasks/list",
+              "api/tasks/get",
+              "api/tasks/update",
+              "api/tasks/delete",
+              "api/tasks/complete",
+              "api/tasks/assign"
+            ]
+          },
+          {
+            "group": "Invitations",
+            "pages": [
+              "api/invitations/invite",
+              "api/invitations/join-request",
+              "api/invitations/accept",
+              "api/invitations/reject",
+              "api/invitations/list"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "JWT-based authentication with bcrypt password hashing",
+    "Role-based access control (OWNER, ADMIN, EDITOR, READER)",
+    "Collaborative session management with shareable codes",
+    "Task management with subtasks and assignments",
+    "Real-time WebSocket notifications for invitations",
+    "Invitation system with invite and join request flows"
+  ],
+  "publicApiSurface": [
+    "POST /auth/register",
+    "POST /auth/login",
+    "GET /users/me",
+    "PATCH /users/me",
+    "POST /sessions",
+    "GET /sessions",
+    "GET /sessions/:id",
+    "PATCH /sessions/:id",
+    "DELETE /sessions/:id",
+    "PATCH /sessions/:id/collaborators/:userId",
+    "DELETE /sessions/:id/collaborators/:userId",
+    "PATCH /sessions/:id/transfer-owner",
+    "GET /sessions/:id/tasks",
+    "GET /sessions/tasks/:id",
+    "POST /sessions/:id/tasks",
+    "PATCH /sessions/tasks/:id",
+    "DELETE /sessions/tasks/:id",
+    "PATCH /sessions/tasks/:id/complete",
+    "POST /sessions/tasks/:id/assign",
+    "POST /invitations/:id/invite",
+    "POST /invitations/join",
+    "PATCH /invitations/:id/accept",
+    "PATCH /invitations/:id/reject",
+    "GET /invitations"
+  ]
+}
